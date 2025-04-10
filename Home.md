@@ -124,3 +124,24 @@ Figure 9: These lines of code say that if the distance value read is less than t
 
 
 
+
+
+
+
+
+
+
+
+
+Code From lab 6: 
+
+![image](https://github.com/user-attachments/assets/48097507-c46f-4fee-9460-4008a7afd312)
+![image](https://github.com/user-attachments/assets/b8729245-8446-4ddf-bb47-dafe9faf73de)
+![image](https://github.com/user-attachments/assets/5787cfd0-527f-45c1-8e96-1fcf44425e99)
+![image](https://github.com/user-attachments/assets/f8b45fee-0e00-4bc8-9213-4444a3882b90)
+![image](https://github.com/user-attachments/assets/a07ad990-ae5a-4102-a64e-e09be4aab015)
+![image](https://github.com/user-attachments/assets/2f50a785-cc23-4eda-8792-80cbfa4a0f77)
+
+
+
+
