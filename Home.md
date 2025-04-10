@@ -45,7 +45,7 @@ Citation for Library: Beauregard, B. (n.d.). PID_v2: A library for implementing 
              double setpoint = 10; 
 
     c. Before the setup function, create the PID instance. Note: The first three have '&' before them because they are pointers. The following 
-       line code will show you how to create this instance, using the variables you 
+       line of code will show you how to create this instance, using the variables you 
        declared in the step above:
 
              PID myPID(&measurement, &output, &setpoint, Kp, Ki, Kd, DIRECT); 
