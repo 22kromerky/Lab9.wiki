@@ -142,6 +142,8 @@ Code From lab 6:
 ![image](https://github.com/user-attachments/assets/a07ad990-ae5a-4102-a64e-e09be4aab015)
 ![image](https://github.com/user-attachments/assets/2f50a785-cc23-4eda-8792-80cbfa4a0f77)
 
+Figures 10-15: These figures show the code used from lab 6 as source code that was added onto in this lab. Since this code was written by our group we do not need to cite any author. 
+
 
 
 
