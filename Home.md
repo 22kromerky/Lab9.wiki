@@ -99,23 +99,26 @@ This lab did not accrue any numerical data, but overall, our code was successful
 ![image](https://github.com/user-attachments/assets/1fdcc68c-4f5d-42b3-a896-8b27a80edea1)
 Figure 3: Shows the output of the serial monitor of the measured distance, setpoint, measurement, and output values. 
 
+![IMG_2958](https://github.com/user-attachments/assets/12ffa298-ceb8-4977-800b-b5f8d5142077)
+Figure 4: Shows the robot being tested a distance away from the object we chose of the back of a computer as the "wall". 
+
 ![image](https://github.com/user-attachments/assets/45912da2-ca5a-48cc-8d11-dc0ce47083a7)
-Figure 4: Shows the line of code added that pulls in the library that was installed and uses that library. 
+Figure 5: Shows the line of code added that pulls in the library that was installed and uses that library. 
 
 ![image](https://github.com/user-attachments/assets/6f5868aa-3cc2-4a3c-a6d6-9fcbb80495da)
-Figure 5: Shows the lines of code added that initialize the different variables of type double that are used in the PID controller, along with the desired distance and a map value that changes the speed range. 
+Figure 6: Shows the lines of code added that initialize the different variables of type double that are used in the PID controller, along with the desired distance and a map value that changes the speed range. 
 
 ![image](https://github.com/user-attachments/assets/e74259e4-9735-4074-a700-c01cece42c57)
-Figure 6: Shows the code that creates the PID instance and names it myPID. This will later be used to do things such as set the mode to automatic, set the tunings, and compute. 
+Figure 7: Shows the code that creates the PID instance and names it myPID. This will later be used to do things such as set the mode to automatic, set the tunings, and compute. 
 
 ![image](https://github.com/user-attachments/assets/5ea73921-353c-4783-8b0b-f8eee99ce880)
-Figure 7: Shows the code added to initialize the PID, which sets the parameters and allows the PID controller algorithm to automatically control the output. 
+Figure 8: Shows the code added to initialize the PID, which sets the parameters and allows the PID controller algorithm to automatically control the output. 
 
 ![image](https://github.com/user-attachments/assets/4bd9791a-7d87-4313-8c30-64c03a579e41)
-Figure 8: These two lines of code run the PID and then sets the variable check to a scaled down number from the output value of 0-255 to a new check value from 60-255. The reason for 60 is that is the lowest value that runs the wheels. 
+Figure 9: These two lines of code run the PID and then sets the variable check to a scaled down number from the output value of 0-255 to a new check value from 60-255. The reason for 60 is that is the lowest value that runs the wheels. 
 
 ![image](https://github.com/user-attachments/assets/91a3b18f-71b7-4d3e-8b9f-81713bf64ab0)
-Figure 9: These lines of code say that if the distance value read is less than the setpoint value, then run the robot backwards at the speed of the output mapped to check, and if distance is not less than the setpoint value, then run the robot forward at the speed of the output mapped to check. Also the 3 serial print lines print out the variables, setpoint, measurement, and output. 
+Figure 10: These lines of code say that if the distance value read is less than the setpoint value, then run the robot backwards at the speed of the output mapped to check, and if distance is not less than the setpoint value, then run the robot forward at the speed of the output mapped to check. Also the 3 serial print lines print out the variables, setpoint, measurement, and output. 
 
 
 **Discussion:**
@@ -124,7 +127,7 @@ There are no proposed questions that need answered, but there are some issues we
 
 **Conclusion:**
 
-The main thing learned in this lab is how a PID controller works and how the PID controller can be used in our lives, such as with a robot that is on wheels to keep the robot a desired distance away from an object. This lab allowed us to work with a PID controller and use it in an Arduino IDE sketch. We were able to experiment with different Kp, Ki, and Kd values in order to see how smooth the transition of the robot was from the forward direction to reverse direction and vice versa. The main goal of the lab was to integrate a PID controller into the code used to run the robot, and use that PID controller to keep the robot a desired distance away from an object, by moving either in the forward or backward direction. 
+The main thing learned in this lab is how a PID controller works and how the PID controller can be used in our lives, such as with a robot that is on wheels to keep the robot a desired distance away from an object. This lab allowed us to work with a PID controller and use it in an Arduino IDE sketch. We were able to experiment with different Kp, Ki, and Kd values in order to see how smooth the transition of the robot was from the forward direction to reverse direction and vice versa. The main goal of the lab was to integrate a PID controller into the code used to run the robot, and use that PID controller to keep the robot a desired distance away from an object, by moving either in the forward or backward direction. The values we found that worked best were 10 for Kp, 1.4 for Ki, and 0.3 for Kd. 
 
 Overall, this lab did a good job of introducing us to PID controllers, and allowed us to see in a simple example of how the different constants affect the output which in our case was the robot moving forward or backward. It also helped us understand the loop that is involved in a PID controller. 
 
@@ -151,7 +154,7 @@ Code From lab 6:
 ![image](https://github.com/user-attachments/assets/a07ad990-ae5a-4102-a64e-e09be4aab015)
 ![image](https://github.com/user-attachments/assets/2f50a785-cc23-4eda-8792-80cbfa4a0f77)
 
-Figures 10-15: These figures show the code used from lab 6 as source code that was added onto in this lab. Since this code was written by our group we do not need to cite any author. 
+Figures 11-16: These figures show the code used from lab 6 as source code that was added onto in this lab. Since this code was written by our group we do not need to cite any author. 
 
 
 
