@@ -9,7 +9,7 @@ The main idea of this lab is to use a PID controller to keep the robot on wheels
 
 Materials: 
 
-SparkFun's Inventor's kit, RedBoard, ultrasonic sensor, two motors, motor driver, battery pack, and a computer to run the Arduino IDE. 
+SparkFun's Inventor's kit, RedBoard, ultrasonic sensor, two motors, motor driver, battery pack, a computer to run the Arduino IDE, and an object to test the distance.  
 
 Methods: 
 
@@ -88,7 +88,14 @@ check = map(variable, 0, 255, newminValue, newmaxValue);
 
 4. The next step is to write the function to indicate the robot to move forward or backward based on the desired distance input. You can do this by using an if-else statement to run the robot forward if the distance is greater than the setpoint, and back if the distance is less than the setpoint. 
 
-5. The last step is to modify the Kp, Ki, and Kd values that you set. You want to set the values so that the robot moves in a smooth motion and does not violently jerk back and forth when it goes from forward to reverse based on the reading. You want the robot to come to a smooth stop and then go in the opposite direction to reach the desired distance value. After you believe you have found values that allow for a smooth transition, show the instructor. 
+5. The last step is to modify the Kp, Ki, and Kd values that you set. You want to set the values so that the robot moves in a smooth motion and does not violently jerk back and forth when it goes from forward to reverse based on the reading. For testing, you can use a laptop back to test the distance reading. You want the robot to come to a smooth stop and then go in the opposite direction to reach the desired distance value. After you believe you have found values that allow for a smooth transition, show the instructor. 
+
+
+Test Results: 
+
+This lab did not accrue any numerical data, but overall, our code was successful in running the robot forward or backward based on keeping the robot a desired distance from an object. Below will be code snippets of the added code to the original Arduino Sketch from previous labs. We also will provide a picture of the serial monitor readings during the running of the code. 
+
+
 
 
 
