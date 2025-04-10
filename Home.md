@@ -1,21 +1,82 @@
 Lab 9: Take Control: The PID Controller 
+
 - By Kyler Kromer 
 - Submitted: 4/9/25
 
 Introduction: 
+
 The main idea of this lab is to use a PID controller to keep the robot on wheels a certain distance from an object. A PID controller works by calculating an error between the desired value for the process (setpoint), and the measured value. After this, the error is fed into three blocks: an amplifier, an integrator, and a differentiator. The outputs are summed and applied to the process actuator. Each of these can increase or decrease the effect in the process. In our case, the process is the control of the robot. In our case, the ultrasonic sensor is the sensor, and the car motors are the actuators. In our case, we found the best values for the three constants, Kp, Ki, and Kd to be 10, 1.4, and 0.3 respectively. These values allowed for the smoothest motion of the robot to keep the specified distance from the object. 
 
 Materials: 
+
 SparkFun's Inventor's kit, RedBoard, ultrasonic sensor, two motors, motor driver, battery pack, and a computer to run the Arduino IDE. 
 
 Methods: 
+
 For this lab, we will be using the built motor that we used in previous labs (lab 6, lab 8 except for the Bluetooth option). Therefore, the robot should already be built. Below is a few pictures of the final product and how the robot should look prior to starting this lab. 
 
 ![image](https://github.com/user-attachments/assets/04c01895-a1e2-47a2-a8fb-3e91aa705354)
 Figure 1: This picture shows the build of the robot that is being used in this lab. The robot should have been built in prior labs, which is why there is no tutorial on the build. 
 
 ![image](https://github.com/user-attachments/assets/912059fb-f1b3-4659-b29c-464802510c9b)
-Figure 2: This picture shows the undercarriage of the robot, with the motors stuck onto the RedBoard and the battery pack. 
+Figure 2: This picture shows the undercarriage of the robot, with the motors stuck onto the RedBoard.
+
+
+Part 1 - PID Use 
+
+This section will involve making changes to the Arduino Sketch used back in lab 6 to implement the PID controller, the Arduino Sketch from lab 6 will be located at the bottom of the report below the conclusion, to allow for easy copying since the code is copied straight from the previous lab. 
+
+1. The first step is to install a new library on Arduino IDE. To do this, open the library manager on Arduino IDE by going to Tools and then Manage Libraries and search for "PID_v2". Install the latest library that is by Brett Beauregard. 
+
+Citation for Library: Beauregard, B. (n.d.). PID_v2: A library for implementing PID control on Arduino. Retrieved April 9, 2025. from https://github.com/br3ttb/Arduino-PID-Library. 
+
+2. After the library has been installed, open your Arduino Sketch from lab 6 and modify it following the next steps. 
+    a. At the top of the sketch, include the library by writing the following line 
+       of code:
+             #include <PID_v2.h> 
+    b. Define the setpoint, measurement, output, Ki, Kp, Kd, and check variables as 
+       type double. You may also set values to these variables, for setpoint set it 
+       to 10. The following code line is how to define these, and is done below the 
+       inclusion of the library: 
+             double setpoint = 10; 
+    c. Before the setup function, create the PID instance. The following line of 
+       code will show you how to create this instance, using the variables you 
+       declared in the step above: 
+             PID myPID(&measurement, &output, &setpoint, Kp, Ki, Kd, DIRECT); 
+       Note: The first three have '&' before them because they are pointers. 
+    d. The next step is to initialize the PID in the setup function. This sets up 
+       the initial conditions for the control loop and sets the integral term to 
+       zero and also ensures a smooth transition from manual to automatic control. 
+       The next two lines of code will show you how to do this:
+             myPID.SetTunings(Kp, Ki, Kd);
+             myPID.SetMode(AUTOMATIC); 
+    e. Next step is to run the PID after the distance value is gathered. This code 
+       will be run in the loop function, since it needs to be checked during each 
+       iteration to keep the robot the desired distance from the object: 
+             myPID.Compute(); 
+       This line will compute the output of the PID according to the values that 
+       were set and write the output to its pointer. 
+    f. After this, you must write the setpoint, measurement, and output values to 
+       the serial port. This will allow you to verify the operation and make sure 
+       the code is working correctly. This line was placed in the loop, so the 
+       value being printed is changing when the loop runs each time. The following 
+       line of code shows how to write a value to the serial port: 
+             Serialprint(setpoint); 
+    g. Make sure the code is working correctly, by making sure the serial port 
+       vales make sense for the setpoint, measurement, and output values. 
+
+Part 2 - Keep Your Distance
+
+This section will involve using the PID controller to control the robot's movements, moving it forward or back based on the desired distance setpoint from an object. 
+
+3. The first step of part two is to lower the range of the output value from 0 to 255 to the minimum speed needed to run the motors to 255. The library that you installed in Part 1 returns an output value from 0 to 255, but the motor will not move the robot if the speed value is 0. Therefore, you must test different speeds to find the minimum speed that will cause the robot to move. Then, you will use a map function to change the range from 0 to 255 to your desired range. The following shows code needed for the map function where newminValue is the minimum speed to run the robot, newmaxValue is the new fastest speed you want the motor to run at, and check is the variable output of the motor speed: 
+
+check = map(variable, 0, 255, newminValue, newmaxValue); 
+
+4. The next step is to write the function to indicate the robot to move forward or backward based on the desired distance input. You can do this by using an if-else statement to run the robot forward if the distance is greater than the setpoint, and back if the distance is less than the setpoint. 
+
+5. The last step is to modify the Kp, Ki, and Kd values that you set. You want to set the values so that the robot moves in a smooth motion and does not violently jerk back and forth when it goes from forward to reverse based on the reading. You want the robot to come to a smooth stop and then go in the opposite direction to reach the desired distance value. After you believe you have found values that allow for a smooth transition, show the instructor. 
+
 
 
 
