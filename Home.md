@@ -1,6 +1,6 @@
 Lab 9: Take Control: The PID Controller 
 
-- By Kyler Kromer 
+- By Noah Gallegos, Kyler Kromer 
 - Submitted: 4/9/25
 
 Introduction: 
