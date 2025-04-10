@@ -73,7 +73,7 @@ Citation for Library: Beauregard, B. (n.d.). PID_v2: A library for implementing 
        value being printed is changing when the loop runs each time. The following 
        line of code shows how to write a value to the serial port: 
 
-             Serialprint(setpoint); 
+             Serial.print(setpoint); 
 
     g. Make sure the code is working correctly, by making sure the serial port 
        vales make sense for the setpoint, measurement, and output values. 
@@ -112,7 +112,12 @@ Figure 6: Shows the code that creates the PID instance and names it myPID. This 
 Figure 7: Shows the code added to initialize the PID, which sets the parameters and allows the PID controller algorithm to automatically control the output. 
 
 ![image](https://github.com/user-attachments/assets/4bd9791a-7d87-4313-8c30-64c03a579e41)
-Figure 8: These two lines of code run the PID after obtaining the distance setpoint and then set the variable check to a scaled down number from the output value of 0-255 to a new check value from 60-255. The reason for 60 is that is the lowest value that runs the wheels. 
+Figure 8: These two lines of code run the PID and then sets the variable check to a scaled down number from the output value of 0-255 to a new check value from 60-255. The reason for 60 is that is the lowest value that runs the wheels. 
+
+![image](https://github.com/user-attachments/assets/91a3b18f-71b7-4d3e-8b9f-81713bf64ab0)
+Figure 9: These lines of code say that if the distance value read is less than the setpoint value, then run the robot backwards at the speed of the output mapped to check, and if distance is not less than the setpoint value, then run the robot forward at the speed of the output mapped to check. Also the 3 serial print lines print out the variables, setpoint, measurement, and output. 
+
+
 
 
 
