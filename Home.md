@@ -31,37 +31,44 @@ This section will involve making changes to the Arduino Sketch used back in lab 
 Citation for Library: Beauregard, B. (n.d.). PID_v2: A library for implementing PID control on Arduino. Retrieved April 9, 2025. from https://github.com/br3ttb/Arduino-PID-Library. 
 
 2. After the library has been installed, open your Arduino Sketch from lab 6 and modify it following the next steps. 
+
     a. At the top of the sketch, include the library by writing the following line 
        of code:
              #include <PID_v2.h> 
+
     b. Define the setpoint, measurement, output, Ki, Kp, Kd, and check variables as 
        type double. You may also set values to these variables, for setpoint set it 
        to 10. The following code line is how to define these, and is done below the 
        inclusion of the library: 
              double setpoint = 10; 
+
     c. Before the setup function, create the PID instance. The following line of 
        code will show you how to create this instance, using the variables you 
        declared in the step above: 
              PID myPID(&measurement, &output, &setpoint, Kp, Ki, Kd, DIRECT); 
        Note: The first three have '&' before them because they are pointers. 
+
     d. The next step is to initialize the PID in the setup function. This sets up 
        the initial conditions for the control loop and sets the integral term to 
        zero and also ensures a smooth transition from manual to automatic control. 
        The next two lines of code will show you how to do this:
              myPID.SetTunings(Kp, Ki, Kd);
              myPID.SetMode(AUTOMATIC); 
+
     e. Next step is to run the PID after the distance value is gathered. This code 
        will be run in the loop function, since it needs to be checked during each 
        iteration to keep the robot the desired distance from the object: 
              myPID.Compute(); 
        This line will compute the output of the PID according to the values that 
        were set and write the output to its pointer. 
+
     f. After this, you must write the setpoint, measurement, and output values to 
        the serial port. This will allow you to verify the operation and make sure 
        the code is working correctly. This line was placed in the loop, so the 
        value being printed is changing when the loop runs each time. The following 
        line of code shows how to write a value to the serial port: 
              Serialprint(setpoint); 
+
     g. Make sure the code is working correctly, by making sure the serial port 
        vales make sense for the setpoint, measurement, and output values. 
 
