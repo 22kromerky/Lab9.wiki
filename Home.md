@@ -97,16 +97,23 @@ This lab did not accrue any numerical data, but overall, our code was successful
 
 
 ![image](https://github.com/user-attachments/assets/1fdcc68c-4f5d-42b3-a896-8b27a80edea1)
-
 Figure 3: Shows the output of the serial monitor of the measured distance, setpoint, measurement, and output values. 
 
 ![image](https://github.com/user-attachments/assets/45912da2-ca5a-48cc-8d11-dc0ce47083a7)
-
 Figure 4: Shows the line of code added that pulls in the library that was installed and uses that library. 
 
 ![image](https://github.com/user-attachments/assets/6f5868aa-3cc2-4a3c-a6d6-9fcbb80495da)
-
 Figure 5: Shows the lines of code added that initialize the different variables of type double that are used in the PID controller, along with the desired distance and a map value that changes the speed range. 
+
+![image](https://github.com/user-attachments/assets/e74259e4-9735-4074-a700-c01cece42c57)
+Figure 6: Shows the code that creates the PID instance and names it myPID. This will later be used to do things such as set the mode to automatic, set the tunings, and compute. 
+
+![image](https://github.com/user-attachments/assets/5ea73921-353c-4783-8b0b-f8eee99ce880)
+Figure 7: Shows the code added to initialize the PID, which sets the parameters and allows the PID controller algorithm to automatically control the output. 
+
+![image](https://github.com/user-attachments/assets/4bd9791a-7d87-4313-8c30-64c03a579e41)
+Figure 8: These two lines of code run the PID after obtaining the distance setpoint and then set the variable check to a scaled down number from the output value of 0-255 to a new check value from 60-255. The reason for 60 is that is the lowest value that runs the wheels. 
+
 
 
 
