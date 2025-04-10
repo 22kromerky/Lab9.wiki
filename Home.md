@@ -118,6 +118,13 @@ Figure 8: These two lines of code run the PID and then sets the variable check t
 Figure 9: These lines of code say that if the distance value read is less than the setpoint value, then run the robot backwards at the speed of the output mapped to check, and if distance is not less than the setpoint value, then run the robot forward at the speed of the output mapped to check. Also the 3 serial print lines print out the variables, setpoint, measurement, and output. 
 
 
+Discussion: 
+
+There are no proposed questions that need answered, but there are some issues we ran into when doing this lab. First off, it took us a long time to find the correct values for Kp, Ki, and Kd and even after we settled on the values we did, our robot was still not transitioning as smooth as we wanted to. The reasoning behind this we believe, is because we had to borrow motors from Dr. Jarro, therefore, the motors are old and have different strengths. We noticed when testing the minimum value needed to move the wheels that the two were different for each motor, which would cause a problem when the smooth transition tried to be found. From our results, we can learn that finding the perfect value for the PID controller constants is extremely hard, and also many problems arise when using two motors two run two wheels, such as the issue we ran into of different powered motors due to old motors. 
+
+Conclusion: 
+
+
 
 
 
