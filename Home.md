@@ -124,7 +124,9 @@ There are no proposed questions that need answered, but there are some issues we
 
 **Conclusion:**
 
+The main thing learned in this lab is how a PID controller works and how the PID controller can be used in our lives, such as with a robot that is on wheels to keep the robot a desired distance away from an object. This lab allowed us to work with a PID controller and use it in an Arduino IDE sketch. We were able to experiment with different Kp, Ki, and Kd values in order to see how smooth the transition of the robot was from the forward direction to reverse direction and vice versa. The main goal of the lab was to integrate a PID controller into the code used to run the robot, and use that PID controller to keep the robot a desired distance away from an object, by moving either in the forward or backward direction. 
 
+Overall, this lab did a good job of introducing us to PID controllers, and allowed us to see in a simple example of how the different constants affect the output which in our case was the robot moving forward or backward. It also helped us understand the loop that is involved in a PID controller. 
 
 
 
