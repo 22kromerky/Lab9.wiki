@@ -96,6 +96,18 @@ Test Results:
 This lab did not accrue any numerical data, but overall, our code was successful in running the robot forward or backward based on keeping the robot a desired distance from an object. Below will be code snippets of the added code to the original Arduino Sketch from previous labs. We also will provide a picture of the serial monitor readings during the running of the code. 
 
 
+![image](https://github.com/user-attachments/assets/1fdcc68c-4f5d-42b3-a896-8b27a80edea1)
+
+Figure 3: Shows the output of the serial monitor of the measured distance, setpoint, measurement, and output values. 
+
+![image](https://github.com/user-attachments/assets/45912da2-ca5a-48cc-8d11-dc0ce47083a7)
+
+Figure 4: Shows the line of code added that pulls in the library that was installed and uses that library. 
+
+![image](https://github.com/user-attachments/assets/6f5868aa-3cc2-4a3c-a6d6-9fcbb80495da)
+
+Figure 5: Shows the lines of code added that initialize the different variables of type double that are used in the PID controller, along with the desired distance and a map value that changes the speed range. 
+
 
 
 
