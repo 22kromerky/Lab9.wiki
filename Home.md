@@ -44,12 +44,12 @@ Citation for Library: Beauregard, B. (n.d.). PID_v2: A library for implementing 
 
              double setpoint = 10; 
 
-    c. Before the setup function, create the PID instance. The following line of 
-       code will show you how to create this instance, using the variables you 
-       declared in the step above: 
+    c. Before the setup function, create the PID instance. Note: The first three have '&' before them because they are pointers. The following 
+       line code will show you how to create this instance, using the variables you 
+       declared in the step above:
 
              PID myPID(&measurement, &output, &setpoint, Kp, Ki, Kd, DIRECT); 
-       Note: The first three have '&' before them because they are pointers. 
+        
 
     d. The next step is to initialize the PID in the setup function. This sets up 
        the initial conditions for the control loop and sets the integral term to 
@@ -61,11 +61,12 @@ Citation for Library: Beauregard, B. (n.d.). PID_v2: A library for implementing 
 
     e. Next step is to run the PID after the distance value is gathered. This code 
        will be run in the loop function, since it needs to be checked during each 
-       iteration to keep the robot the desired distance from the object: 
+       iteration to keep the robot the desired distance from the object. This line will 
+       compute the output of the PID according to the values that were set and write the
+       output to its pointer: 
 
              myPID.Compute(); 
-       This line will compute the output of the PID according to the values that 
-       were set and write the output to its pointer. 
+        
 
     f. After this, you must write the setpoint, measurement, and output values to 
        the serial port. This will allow you to verify the operation and make sure 
